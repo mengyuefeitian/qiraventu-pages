@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星轨 Qiraventu — 鸿蒙原生 Xray 分流网络工具</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">HarmonyOS 原生 · v1.10.6</div>
+      <h1>星轨 Qiraventu</h1>
+      <p class="tagline">鸿蒙原生 Xray 分流网络工具</p>
+      <p>
+        星轨（Qiraventu）是专为 HarmonyOS 打造的本地化 Xray 图形客户端。我们不提供任何付费 VPN 订阅服务，不附带节点或服务器，也不提供境内外网络访问服务。用户自行导入配置，客户端负责将其能力在鸿蒙上稳定呈现。
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>多协议与灵活导入</h3>
+        <p>支持手动填写、扫码导入、粘贴链接与订阅管理，节点按分组清晰展示，支持单节点与批量延迟测速。</p>
+      </article>
+      <article class="card">
+        <h3>规则分流与 DNS 管理</h3>
+        <p>支持智能分流、全局代理、全局直连三种模式，内置规则集管理、自定义 DoH/DNS 配置与 IPv6、WebRTC（STUN）防护选项。</p>
+      </article>
+      <article class="card">
+        <h3>鸿蒙原生体验</h3>
+        <p>基于系统 VpnExtensionAbility 实现本地 TUN 通道，提供深空深色与简约浅/深双皮肤、光感材质悬浮栏与月度本地流量统计。</p>
+      </article>
+    </section>
+
+    <section class="notice-card">
+      <strong>隐私与纯粹透明：</strong>
+      无账号体系、无捆绑节点、无隐藏收费。所有节点、订阅地址与流量统计均仅保存在设备本机安全存储与私有数据库中，不上传开发者，导出日志自动脱敏。
+    </section>
+
+    <section class="card">
+      <h2>开源组件致谢</h2>
+      <ul>
+        <li>Xray-core — Mozilla Public License 2.0 (MPL-2.0)</li>
+        <li>libXray — MIT License</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div class="legal-links">
+        <div class="link-item">
+          <a href="privacy.html" id="privacy-link">隐私政策</a>
+          <button type="button" class="copy-btn" data-copy="privacy.html">复制链接</button>
+        </div>
+        <div class="link-item">
+          <a href="terms.html" id="terms-link">许可协议与用户协议</a>
+          <button type="button" class="copy-btn" data-copy="terms.html">复制链接</button>
+        </div>
+      </div>
+      <div>© 2026 星轨 Qiraventu · 包名：com.qiraventu.app</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制链接</div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      var timer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 1800);
+      }
+      var buttons = document.querySelectorAll('.copy-btn');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var rel = btn.getAttribute('data-copy');
+          var url = new URL(rel, window.location.href).href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              showToast('已复制：' + url);
+            }).catch(function () {
+              window.prompt('请复制链接：', url);
+            });
+          } else {
+            window.prompt('请复制链接：', url);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
